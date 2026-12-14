@@ -1,0 +1,55 @@
+/* Tampilan "cerah": pita biru di atas, kartu mengambang, status berwarna */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+  --biru:#2447d8; --biru-tua:#172c8f; --kuning:#ffc53d; --latar:#eef2ff; --tinta:#161b33; --abu:#5d6480; --garis:#dbe1f5;
+}
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; font:16px/1.6 "Plus Jakarta Sans", system-ui, sans-serif; color:var(--tinta);
+  background:linear-gradient(var(--biru-tua), var(--biru)) top/100% 260px no-repeat, var(--latar); }
+
+header { max-width:880px; margin:0 auto; padding:20px 16px 0; color:#fff; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+header strong { font-size:18px; font-weight:800; }
+header strong::before { content:""; display:inline-block; width:14px; height:14px; margin-right:10px; border-radius:50% 50% 50% 0; background:var(--kuning); }
+nav { display:flex; gap:8px; flex-wrap:wrap; }
+nav a { color:#fff; text-decoration:none; font-weight:600; font-size:14px; padding:7px 14px; border-radius:99px; background:rgba(255,255,255,.14); }
+nav a:hover { background:#fff; color:var(--biru-tua); }
+
+main { max-width:880px; margin:0 auto; padding:24px 16px 56px; }
+h1 { color:#fff; font-size:32px; font-weight:800; line-height:1.2; margin:8px 0 20px; }
+h2 { margin:32px 0 14px; font-weight:800; }
+
+.kotak { background:#fff; border-radius:20px; padding:24px; display:grid; gap:16px; box-shadow:0 16px 40px rgba(23,44,143,.16); }
+.sempit { max-width:440px; margin:0 auto; }
+body:has(.sempit [type=password]) h1 { text-align:center; margin-top:48px; }
+body:has(.sempit [type=password]) .sempit button { justify-self:stretch; }
+.filter { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); align-items:end; }
+.filter a { color:var(--biru); font-weight:600; align-self:center; }
+
+label { display:grid; gap:6px; font-weight:600; font-size:14px; }
+input, select, textarea { font:inherit; font-weight:400; width:100%; padding:11px 14px; border:2px solid var(--garis); border-radius:12px; background:#f8f9ff; color:var(--tinta); transition:border-color .15s, background .15s; }
+input:focus, select:focus, textarea:focus { border-color:var(--biru); background:#fff; outline:none; }
+button { font:inherit; font-weight:800; padding:11px 22px; border:0; border-radius:12px; background:var(--biru); color:#fff; cursor:pointer; justify-self:start; transition:background .15s, transform .15s; }
+button:hover { background:var(--biru-tua); }
+button:active { transform:scale(.97); }
+button:focus-visible, a:focus-visible { outline:3px solid var(--kuning); outline-offset:2px; }
+
+.laporan { background:#fff; border-radius:18px; padding:20px; margin-bottom:16px; border-top:6px solid var(--warna); box-shadow:0 6px 18px rgba(23,44,143,.08); }
+.menunggu { --warna:#e5484d; --lembut:#ffe9ea; --teks:#b4232a; }
+.proses { --warna:#f5a623; --lembut:#fff2d6; --teks:#8a5700; }
+.selesai { --warna:#1fa971; --lembut:#dcf5ea; --teks:#0f6b46; }
+.status { float:right; margin-left:12px; padding:3px 14px; border-radius:99px; font-size:13px; font-weight:800; background:var(--lembut); color:var(--teks); }
+.laporan h3 { margin:0; font-size:18px; }
+.laporan p { margin:8px 0; overflow-wrap:anywhere; }
+.kecil { font-size:13px; color:var(--abu); }
+.balasan { background:var(--latar); padding:12px 16px; border-radius:4px 16px 16px 16px; }
+.tanggapan { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-top:14px; padding-top:14px; border-top:2px dashed var(--garis); }
+.lebar { flex:1; min-width:200px; }
+
+.pesan { background:#dcf5ea; color:#0f6b46; font-weight:600; padding:12px 18px; border-radius:12px; margin-top:0; }
+.salah { background:#ffe9ea; color:#b4232a; }
+main > p:not([class]) { font-weight:600; }
+.daftar { list-style:none; padding:0; margin-top:24px; }
+.daftar li { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:14px; padding:12px 16px; margin-bottom:10px; font-weight:600; }
+.hapus { background:#ffe9ea; color:#b4232a; padding:7px 16px; }
+.hapus:hover { background:#e5484d; color:#fff; }
